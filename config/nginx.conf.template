@@ -44,7 +44,7 @@ http {
             index index.php;
 
             location = $URL_PREFIX/ {
-                return 301 wiki/;
+                return 301 view/;
             }
 
             location $URL_PREFIX/w/images {
@@ -54,7 +54,11 @@ http {
             }
 
             location $URL_PREFIX/wiki/ {
-                rewrite ^$URL_PREFIX/wiki/(.*)$ $URL_PREFIX/w/index.php/$1 last;
+                rewrite ^$URL_PREFIX/view/(.*)$ $URL_PREFIX/w/index.php/$1 last;
+            }
+
+            location $URL_PREFIX/view/ {
+                rewrite ^$URL_PREFIX/view/(.*)$ $URL_PREFIX/w/index.php/$1 last;
             }
 
             location ~ \.php(/|$) {
